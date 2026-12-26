@@ -1,0 +1,179 @@
+{
+	"version": 3,
+	"cmakeMinimumRequired": {
+		"major": 3,
+		"minor": 21,
+		"patch": 0
+	},
+	"configurePresets": [
+		{
+			"name": "debug",
+			"displayName": "Debug (Ninja + Sanitizers)",
+			"description": "Debug build with strict warnings and ASan/UBSan where supported.",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/debug",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"DS_BUILD_TESTS": "ON",
+				"DS_BUILD_BENCHMARKS": "OFF",
+				"DS_ENABLE_SANITIZERS": "ON",
+				"DS_WARNINGS_AS_ERRORS": "OFF"
+			}
+		},
+		{
+			"name": "debug-no-san",
+			"displayName": "Debug without Sanitizers (Ninja)",
+			"description": "Debug fallback for toolchains without ASan/UBSan runtimes (e.g. MinGW/UCRT64).",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/debug-no-san",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"DS_BUILD_TESTS": "ON",
+				"DS_BUILD_BENCHMARKS": "OFF",
+				"DS_ENABLE_SANITIZERS": "OFF",
+				"DS_WARNINGS_AS_ERRORS": "OFF"
+			}
+		},
+		{
+			"name": "release",
+			"displayName": "Release (Ninja + Benchmarks)",
+			"description": "Optimized Release build with tests and benchmarks enabled.",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/release",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"DS_BUILD_TESTS": "ON",
+				"DS_BUILD_BENCHMARKS": "ON",
+				"DS_ENABLE_SANITIZERS": "OFF",
+				"DS_WARNINGS_AS_ERRORS": "OFF"
+			}
+		},
+		{
+			"name": "msvc-debug",
+			"displayName": "Debug (Windows MSVC + Ninja)",
+			"description": "Debug build using MSVC cl.exe inside a Developer Prompt with Ninja.",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/msvc-debug",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"DS_BUILD_TESTS": "ON",
+				"DS_BUILD_BENCHMARKS": "OFF",
+				"DS_ENABLE_SANITIZERS": "OFF",
+				"DS_WARNINGS_AS_ERRORS": "OFF"
+			}
+		},
+		{
+			"name": "msvc-release",
+			"displayName": "Release (Windows MSVC + Ninja)",
+			"description": "Release build using MSVC cl.exe inside a Developer Prompt with Ninja.",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/msvc-release",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"DS_BUILD_TESTS": "ON",
+				"DS_BUILD_BENCHMARKS": "ON",
+				"DS_ENABLE_SANITIZERS": "OFF",
+				"DS_WARNINGS_AS_ERRORS": "OFF"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "debug",
+			"displayName": "Build Debug",
+			"configurePreset": "debug"
+		},
+		{
+			"name": "debug-no-san",
+			"displayName": "Build Debug (No Sanitizers)",
+			"configurePreset": "debug-no-san"
+		},
+		{
+			"name": "release",
+			"displayName": "Build Release",
+			"configurePreset": "release"
+		},
+		{
+			"name": "msvc-debug",
+			"displayName": "Build MSVC Debug",
+			"configurePreset": "msvc-debug",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			}
+		},
+		{
+			"name": "msvc-release",
+			"displayName": "Build MSVC Release",
+			"configurePreset": "msvc-release",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			}
+		}
+	],
+	"testPresets": [
+		{
+			"name": "debug",
+			"displayName": "Test Debug",
+			"configurePreset": "debug",
+			"output": {
+				"outputOnFailure": true
+			}
+		},
+		{
+			"name": "debug-no-san",
+			"displayName": "Test Debug (No Sanitizers)",
+			"configurePreset": "debug-no-san",
+			"output": {
+				"outputOnFailure": true
+			}
+		},
+		{
+			"name": "release",
+			"displayName": "Test Release",
+			"configurePreset": "release",
+			"output": {
+				"outputOnFailure": true
+			}
+		},
+		{
+			"name": "msvc-debug",
+			"displayName": "Test MSVC Debug",
+			"configurePreset": "msvc-debug",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"output": {
+				"outputOnFailure": true
+			}
+		},
+		{
+			"name": "msvc-release",
+			"displayName": "Test MSVC Release",
+			"configurePreset": "msvc-release",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			},
+			"output": {
+				"outputOnFailure": true
+			}
+		}
+	]
+}
